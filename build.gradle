@@ -1,0 +1,40 @@
+plugins {
+    id 'fabric-loom' version '1.16.3'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+
+repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 部署 jar 与反编译源码都是 intermediary 命名（class_XXXX / method_XXXX），
+    // 所以映射必须用 intermediary：源码里的中间名就是合法标识符，一处都不用改。
+    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly 'net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7'
+
+}
+
+// 资源按字节原样进包：不做 expand/过滤，保证 fabric.mod.json 与 lang/json 与部署件一致。
+processResources {
+    filesMatching('fabric.mod.json') { }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs << '-Xmaxerrs' << '2000'
+    // 关掉注解处理器：Mixin AP 会重写/校验 @Mixin 注解值，而本工程源码里的注解值\n    // 就是部署件里的原始值（intermediary），不需要再被处理一次。\n    it.options.compilerArgs << '-proc:none'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

@@ -1,0 +1,10 @@
+.gradle/
+build/
+out/
+.idea/
+*.iml
+bin/
+_jvm/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!libs/*.jar

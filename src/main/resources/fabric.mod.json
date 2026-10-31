@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "plaincraft_e33chat_foreground_compat",
+  "version": "1.0.3-e33chat24x",
+  "name": "PlainCraft E33Chat Foreground Compatibility",
+  "description": "Keeps externally injected SmoothGUI controls out of E33Chat's foreground pass.",
+  "environment": "client",
+  "mixins": [
+    "plaincraft-e33chat-foreground-compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "smoothgui": "2.0.1",
+    "e33chat": ">=2.4.0 <2.5.0"
+  }
+}

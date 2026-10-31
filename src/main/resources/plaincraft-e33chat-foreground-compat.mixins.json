@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "local.plaincrafte33foreground.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "E33ChatForegroundMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
