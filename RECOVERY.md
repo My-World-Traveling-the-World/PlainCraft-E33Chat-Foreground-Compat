@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 部署 jar | `plaincraft-e33chat-foreground-compat-1.0.3-e33chat24x.jar` |
-| 完整路径 | `D:\minecraft\Plain Craft Launcher 2\.minecraft\versions\【云游四海】WAYFARING\mods\plaincraft-e33chat-foreground-compat-1.0.3-e33chat24x.jar` |
+| 完整路径 | 整合包客户端 `mods/plaincraft-e33chat-foreground-compat-1.0.3-e33chat24x.jar` |
 | 字节数 | 3451 |
 | SHA-256 | `a5d055da0fb8f28114744f3de3b17f301385fc850e42936749050579d3b7e4b2` |
 | mod id | 见 `src/main/resources/fabric.mod.json` |

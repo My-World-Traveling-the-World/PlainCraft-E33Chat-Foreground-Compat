@@ -5,6 +5,16 @@ out/
 *.iml
 bin/
 _jvm/
+run/
+runs/
+logs/
+*.log
+*.class
+.vscode/
+hs_err_pid*
+replay_pid*
+.DS_Store
+Thumbs.db
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
 !libs/*.jar
